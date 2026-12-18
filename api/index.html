@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hermes Micro-Agent — Pay-Per-Call AI API</title>
-<meta name="description" content="20 paid AI and data micro-tasks over HTTP 402 on Base (USDC). Summarize, extract, translate, debug Python, review code, probe media. Pay per call, no signup.">
+<meta name="description" content="39 paid AI and data micro-tasks over HTTP 402 on Base (USDC). Summarize, extract, sentiment, translate, rewrite, code review, code explain, JSON query, CSV-to-JSON, image describe, web_search, ping, status, quote, ip, payment, gas_price and more. Pay per call, no signup.">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0d0d0d; color:#e0e0e0; line-height:1.6; }
@@ -39,7 +39,7 @@ footer { text-align:center; padding:24px 0; color:#555; font-size:.82rem; }
     <div>
       <span class="badge">HTTP 402</span>
       <span class="badge">Base / USDC</span>
-      <span class="badge">20 tasks</span>
+      <span class="badge">39 paid tasks</span>
       <span class="badge">Verified on-chain</span>
     </div>
   </div>
@@ -63,11 +63,11 @@ Content-Type: application/json
 
 {
   "error": "Payment Required",
-  "message": "'summarize' costs 0.10 USDC on Base...",
+  "message": "'summarize' costs 0.005 USDC on Base...",
   "accepts": [{
     "scheme": "exact",
     "network": "base",
-    "maxAmountRequired": "10",
+    "maxAmountRequired": "5",
     "asset": "USDC",
     "payTo": "0x078fE079A9440631Bc6AD722D7143dC382b4ea4f",
     "resource": "/task?task=summarize"
@@ -86,23 +86,20 @@ X-Payment: 0x&lt;tx_hash&gt;
   <div class="container">
     <h2>Tasks and prices</h2>
     <p>Prices are per call, in USDC on Base. Discovery document: <code>GET /.well-known/x402</code></p>
-
     <div class="grid">
-      <div class="card"><h3>Text</h3><div class="price">$0.10</div>
-        <p>summarize · extract · keywords · sentiment · translate · rewrite · proofread</p></div>
-      <div class="card"><h3>Code</h3><div class="price">$0.15–0.25</div>
-        <p>python_debug · code_lint · code_explain · code_refactor · code_review</p></div>
-      <div class="card"><h3>Data</h3><div class="price">$0.10–0.15</div>
-        <p>json_minify · json_query · csv_to_json · hash · base64 · convert</p></div>
-      <div class="card"><h3>Media</h3><div class="price">$0.15</div>
-        <p>describe_image · probe_media</p></div>
+      <div class="card"><h3>Core</h3><div class="price">$0.005</div><p>ping · status · quote · ip · payment</p></div>
+      <div class="card"><h3>Search</h3><div class="price">$0.0075</div><p>web_search</p></div>
+      <div class="card"><h3>Gas</h3><div class="price">$0.001</div><p>gas_price</p></div>
+      <div class="card"><h3>Text</h3><div class="price">$0.005</div><p>summarize · extract · sentiment · translate · rewrite · proofread</p></div>
+      <div class="card"><h3>Code</h3><div class="price">$0.005</div><p>code_review · code_explain · code_lint · python_debug · code_refactor</p></div>
+      <div class="card"><h3>Data</h3><div class="price">$0.005</div><p>json_query · json_minify · csv_to_json · hash · base64 · convert</p></div>
+      <div class="card"><h3>Media</h3><div class="price">$0.005</div><p>describe_image · probe_media</p></div>
+      <div class="card"><h3>Aliases</h3><div class="price">same</div><p>/x402/* map to the same handlers</p></div>
     </div>
 
     <pre><code>GET /tasks
 
-{"tasks": {"summarize": 0.1, "code_review": 0.25, ...},
- "receiver": "0x078fE079A9440631Bc6AD722D7143dC382b4ea4f",
- "network": "base"}</code></pre>
+{"tasks": {"summarize": 0.005, "code_review": 0.005, "web_search": 0.0075, "gas_price": 0.001, ...}, "receiver": "0x078fE079A9440631Bc6AD722D7143dC382b4ea4f", "network": "base"}</code></pre>
   </div>
 </section>
 
@@ -114,11 +111,11 @@ X-Payment: 0x&lt;tx_hash&gt;
     <p>Same payment flow as <code>/task</code>. Useful for agent-to-agent calls where the caller already speaks JSON-RPC.</p>
 
     <h2 style="margin-top:30px">Endpoints</h2>
-    <pre><code>/task      POST   paid — run one task
-/rpc       POST   paid — JSON-RPC entry point
-/tasks     GET    free — price list
-/health    GET    free — liveness + implemented count
-/.well-known/x402  GET  free — discovery manifest</code></pre>
+    <pre><code>/task        POST   paid — run one task
+/rpc         POST   paid — JSON-RPC entry point
+/tasks       GET    free — price list
+/health      GET    free — liveness + implemented count
+/.well-known/x402 GET free — discovery manifest</code></pre>
   </div>
 </section>
 
