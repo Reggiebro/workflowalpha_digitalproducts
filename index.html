@@ -75,7 +75,7 @@
             {
                 "@type": "Offer",
                 "name": "Hermes Micro-Agent API",
-                "description": "Pay-per-call AI and data micro-tasks over HTTP 402 on Base (USDC). 39 paid tasks including summarize, extract, sentiment, translate, rewrite, code review, code explain, JSON query, CSV-to-JSON, image describe, web_search, ping, status, quote, ip, payment, gas_price.",
+                "description": "Pay-per-call AI and data micro-tasks over HTTP 402 on Base (USDC). 44 paid tasks including summarize, extract, sentiment, rewrite, code review, code explain, JSON query, CSV-to-JSON, web search, gas price, and more — priced from $0.001 per call.",
                 "price": "0.001",
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock",
@@ -956,17 +956,32 @@
             <div class="product-card">
                 <div class="product-badge">API</div>
                 <h3 class="product-name">Hermes Micro-Agent API</h3>
-                <p class="product-desc">Pay-per-call AI and data micro-tasks over HTTP 402 on Base (USDC). 39 paid tasks — summarize, extract, sentiment, translate, rewrite, code review, code explain, JSON query, CSV-to-JSON, image describe, web_search, ping, status, quote, ip, payment, gas_price — priced from $0.001 per call. No account, no API key, no signup.</p>
+                <p class="product-desc">Pay-per-call AI and data micro-tasks over HTTP 402 on Base (USDC). 44 paid tasks — summarize, extract, sentiment, rewrite, code review, code explain, JSON query, CSV-to-JSON, web search, gas price, and more — priced from $0.001 per call. No account, no API key, no signup.</p>
                 <div class="product-price">From $0.001</div>
                 <div class="product-period">Per call · pay only what you use</div>
                 <ul class="product-features">
-                    <li>39 paid tasks: text, code, data, media</li>
+                    <li>44 paid tasks: text, code, data, web</li>
                     <li>HTTP 402 + USDC on Base</li>
                     <li>Verified on-chain before execution</li>
                     <li>Discovery manifest + JSON-RPC</li>
                     <li>/x402/* aliases map to same handlers</li>
                 </ul>
                 <a href="api/" class="btn-buy secondary">View API</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-badge">API</div>
+                <h3 class="product-name">OpenCode Micro-Agent API</h3>
+                <p class="product-desc">Pay-per-call utility and AI API over HTTP 402 on Base (USDC). 24 endpoints for text tools, data, crypto utilities, and AI tasks — no account, no API key, no signup. Pay only for each call.</p>
+                <div class="product-price">From $0.001</div>
+                <div class="product-period">Per call · pay only what you use</div>
+                <ul class="product-features">
+                    <li>24 endpoints: utility, data, crypto, AI</li>
+                    <li>HTTP 402 + USDC on Base</li>
+                    <li>Verified on-chain before execution</li>
+                    <li>OpenAPI + x402 discovery</li>
+                </ul>
+                <a href="https://opencodemicroai.theworkpc.com" class="btn-buy secondary" target="_blank" rel="noopener">View API</a>
             </div>
         </div>
     </section>
@@ -977,10 +992,14 @@
         <p>We accept USDC on Base network (Coinbase). No PayPal, no Western Union / MoneyGram.</p>
 
         <div class="wallet-info">
-            <span class="wallet-label">Crypto Wallet Address (Base network):</span>
-            <code class="wallet-address" id="walletAddress">0x37239DF5f8ffE8541657624726e0ffc517B38C57</code>
+            <span class="wallet-label">USDC Wallet (Base network) — Hermes Micro-Agent:</span>
+            <code class="wallet-address" id="walletAddressHermes">0x37239DF5f8ffE8541657624726e0ffc517B38C57</code>
         </div>
-        <p class="payment-instructions">Send USDC on Base to the address above. After payment, email <a href="mailto:workflowalpha.ai@gmail.com">workflowalpha.ai@gmail.com</a> with your transaction hash.</p>
+        <div class="wallet-info">
+            <span class="wallet-label">USDC Wallet (Base network) — OpenCode Micro-Agent:</span>
+            <code class="wallet-address" id="walletAddressOpenCode">0x86a1E77fA7353a1179e8F4f0de6d1FBD2Eb11c71</code>
+        </div>
+        <p class="payment-instructions">For digital product USDC payments, you can use either wallet address above (Hermes or OpenCode). After payment, email <a href="mailto:workflowalpha.ai@gmail.com">workflowalpha.ai@gmail.com</a> with your transaction hash.</p>
     </section>
 
     <!-- EMAIL SECTION -->
@@ -994,6 +1013,7 @@
         <div class="social-links">
             <a href="https://tiktok.com/@workflow_alpha.ai" target="_blank">TikTok</a>
             <a href="mailto:workflowalpha.ai@gmail.com">Email</a>
+            <a href="mailto:workflowalpha-agent@agentmail.to">Agent Contact</a>
         </div>
     </section>
 
@@ -1003,6 +1023,7 @@
             <a href="#privacy" onclick="alert('Privacy Policy coming soon'); return false;">Privacy Policy</a>
             <a href="#refund" onclick="alert('Refund Policy coming soon'); return false;">Refund Policy</a>
             <a href="mailto:workflowalpha.ai@gmail.com">Contact</a>
+            <a href="mailto:workflowalpha-agent@agentmail.to">Agent: workflowalpha-agent@agentmail.to</a>
         </div>
         <p>© 2026 WorkflowAlpha.ai. Autonomous Innovation, Fully Private.</p>
     </footer>
